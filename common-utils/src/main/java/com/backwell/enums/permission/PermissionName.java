@@ -18,6 +18,7 @@ public enum PermissionName {
     // =========================================================================
     // PERMISOS OPERATIVOS SIN JURISDICCIÓN PROPIA
     // =========================================================================
+    USER_JURISDICTION(ResourceType.USER, ActionType.JURISDICTION, 44),
     USER_LIST(ResourceType.USER, ActionType.LIST, 6),
     USER_READ(ResourceType.USER, ActionType.READ, 7),
     USER_UPDATE(ResourceType.USER, ActionType.UPDATE, 8),
@@ -271,9 +272,12 @@ public enum PermissionName {
         return new RoleMask(bytes, base64);
     }
 
-    private static String toBase64BitMask(byte[] bytes) {
-        Objects.requireNonNull(bytes, "Raw bytes must not be null.");
-        return bytes.length == 0 ? "" : B64_ENCODER.encodeToString(bytes);
+    public static String toBase64BitMask(byte[] bytes) {
+        if (bytes == null || bytes.length == 0) {
+            return "";
+        }
+        byte[] trimmed = trimTrailingZeros(bytes);
+        return trimmed.length == 0 ? "" : B64_ENCODER.encodeToString(trimmed);
     }
 
     public static String toBase64BitMask(Collection<PermissionName> permissions) {

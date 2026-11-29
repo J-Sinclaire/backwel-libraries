@@ -1,5 +1,6 @@
 package com.backwell.enums;
 
+@Deprecated
 public enum JwtClaim {
     /**Account UUID*/
     SUB("sub"),
