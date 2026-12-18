@@ -66,7 +66,14 @@ public enum PermissionName {
     SALE_JURISDICTION(ResourceType.SALE, ActionType.JURISDICTION, 40),
     SALE_CREATE(ResourceType.SALE, ActionType.CREATE, 41),
     SALE_DELETE(ResourceType.SALE, ActionType.DELETE, 42),
-    SALE_READ(ResourceType.SALE, ActionType.READ, 43);
+    SALE_READ(ResourceType.SALE, ActionType.READ, 43),
+
+    CLIENT_JURISDICTION(ResourceType.OAUTH2_CLIENT, ActionType.JURISDICTION, 45),
+    CLIENT_CREATE(ResourceType.OAUTH2_CLIENT, ActionType.CREATE, 46),
+    CLIENT_READ(ResourceType.OAUTH2_CLIENT, ActionType.READ, 47),
+    CLIENT_UPDATE(ResourceType.OAUTH2_CLIENT, ActionType.UPDATE, 48),
+    CLIENT_DELETE(ResourceType.OAUTH2_CLIENT, ActionType.DELETE, 49),
+    CLIENT_ROTATE_SECRET(ResourceType.OAUTH2_CLIENT, ActionType.ROTATE_SECRET, 50);
 
     private static final byte[] ALL_PERMISSIONS_MASK;
     private static final byte[] EMPTY_MASK = new byte[0];

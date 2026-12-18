@@ -8,7 +8,8 @@ public enum ActionType {
     CREATE("create"),
     READ("read"),
     UPDATE("update"),
-    DELETE("delete");
+    DELETE("delete"),
+    ROTATE_SECRET("rotate_secret");
 
     private final String code;
 

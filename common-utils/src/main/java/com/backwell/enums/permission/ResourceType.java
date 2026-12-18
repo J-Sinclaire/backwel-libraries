@@ -1,6 +1,7 @@
 package com.backwell.enums.permission;
 
 public enum ResourceType {
+    OAUTH2_CLIENT("client"),
     ROLES("roles"),
     USER("user"),
     CATEGORY("category"),
@@ -10,6 +11,7 @@ public enum ResourceType {
     CUPON("cupon"),
     DISCOUNT("discount"),
     SALE("sale");
+
 
     private final String code;
 
